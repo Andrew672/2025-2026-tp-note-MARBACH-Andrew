@@ -1,5 +1,5 @@
-import movies1 from '../assets/PopularMovies_p1.json';
-import movies2 from '../assets/PopularMovies_p2.json';
+import movies1 from "../assets/PopularMovies_p1.json";
+import movies2 from "../assets/PopularMovies_p2.json";
 
 export interface Movie {
   id: number;
@@ -23,8 +23,6 @@ export default class ExtractMoviesService {
 
   static getMovieById(id: number): Movie | undefined {
     const allMovies = this.getAllMovies();
-    return allMovies.find(movie => movie.id === id);
+    return allMovies.find((movie) => movie.id === id);
   }
-
-
 }

@@ -1,5 +1,5 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { MovieProps } from './types';
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { MovieProps } from "./types";
 
 interface FavoritesState {
   favorites: MovieProps[];
@@ -10,16 +10,20 @@ const initialState: FavoritesState = {
 };
 
 const favoritesSlice = createSlice({
-  name: 'favorites',
+  name: "favorites",
   initialState,
   reducers: {
     addFavorite: (state, action: PayloadAction<MovieProps>) => {
-      if (!state.favorites.find((m: MovieProps) => m.id === action.payload.id)) {
+      if (
+        !state.favorites.find((m: MovieProps) => m.id === action.payload.id)
+      ) {
         state.favorites.push(action.payload);
       }
     },
     removeFavorite: (state, action: PayloadAction<string>) => {
-      state.favorites = state.favorites.filter((m: MovieProps) => m.id !== action.payload);
+      state.favorites = state.favorites.filter(
+        (m: MovieProps) => m.id !== action.payload,
+      );
     },
   },
 });
