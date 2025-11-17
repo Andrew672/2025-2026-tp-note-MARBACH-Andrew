@@ -14,15 +14,29 @@ export interface Movie {
   genre_ids: number[];
 }
 
-export default class ExtractMoviesService {
-  static getAllMovies(): Movie[] {
-    const list1 = (movies1.results as Movie[]) ?? [];
-    const list2 = (movies2.results as Movie[]) ?? [];
-    return [...list1, ...list2];
-  }
-
-  static getMovieById(id: number): Movie | undefined {
-    const allMovies = this.getAllMovies();
-    return allMovies.find((movie) => movie.id === id);
-  }
+export function getAllMovies(): Movie[] {
+  const list1 = (movies1.results as Movie[]) ?? [];
+  const list2 = (movies2.results as Movie[]) ?? [];
+  return [...list1, ...list2];
 }
+
+export function getMovieById(id: number): Movie | undefined {
+  const allMovies = getAllMovies();
+  return allMovies.find((movie) => movie.id === id);
+}
+
+export function searchMovies(query: string): Movie[] {
+  const allMovies = getAllMovies();
+  const lowerCaseQuery = query.toLowerCase();
+  return allMovies.filter((movie) =>
+    movie.title.toLowerCase().includes(lowerCaseQuery),
+  );
+}
+
+const ExtractMoviesService = {
+  getAllMovies,
+  getMovieById,
+  searchMovies,
+};
+
+export default ExtractMoviesService;

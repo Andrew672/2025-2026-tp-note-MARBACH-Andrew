@@ -1,56 +1,28 @@
 import React from "react";
-import { TextInput, TouchableOpacity, View } from "react-native";
-import { SafeAreaView, SafeAreaProvider } from "react-native-safe-area-context";
-import { Button } from "react-native";
+import { View } from "react-native";
+import { Searchbar } from "react-native-paper";
 
 interface SearchProps {
   onSearch: (text: string) => void;
 }
 
 const Search: React.FC<SearchProps> = ({ onSearch }) => {
-  const [text, onChangeText] = React.useState("");
+  const [text, setText] = React.useState("");
 
   return (
-    <SafeAreaProvider>
-      <SafeAreaView>
-        <View
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            padding: 16,
-            marginTop: 0,
-          }}
-        >
-          <TextInput
-            style={{
-              height: 40,
-              padding: 5,
-              borderColor: "gray",
-              borderWidth: 1,
-              flex: 1,
-              marginRight: 8,
-            }}
-            placeholder="Rechercher un film"
-            onChangeText={(newText) => onChangeText(newText)}
-            defaultValue={text}
-          />
-          <TouchableOpacity
-            style={{
-              backgroundColor: "green",
-              borderRadius: 5,
-              alignItems: "center",
-            }}
-            onPress={() => onSearch(text)}
-          >
-            <Button
-              title="Rechercher"
-              onPress={() => onSearch(text)}
-              color="#fff"
-            />
-          </TouchableOpacity>
-        </View>
-      </SafeAreaView>
-    </SafeAreaProvider>
+    <View style={{ padding: 8 }}>
+      <Searchbar
+        placeholder="Rechercher un film"
+        onChangeText={(newText) => {
+          setText(newText);
+          onSearch(newText);
+        }}
+        value={text}
+        onIconPress={() => onSearch(text)}
+        onSubmitEditing={() => onSearch(text)}
+        accessibilityLabel="Barre de recherche"
+      />
+    </View>
   );
 };
 

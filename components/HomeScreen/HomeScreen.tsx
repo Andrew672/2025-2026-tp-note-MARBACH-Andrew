@@ -1,6 +1,6 @@
-import { TouchableOpacity } from "react-native";
+import { View } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
-import { Text } from "react-native-paper";
+import { Text, Button } from "react-native-paper";
 import ExtractMoviesService, {
   Movie,
 } from "../../service/ExtractMoviesService";
@@ -11,6 +11,7 @@ import { RootState } from "../../store";
 
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useNavigation } from "@react-navigation/native";
+import Search from "../Search";
 
 type RootStackParamList = {
   Home: undefined;
@@ -26,6 +27,7 @@ export function HomeScreen() {
   );
 
   const [movies, setMovies] = useState<Movie[]>([]);
+  const [query, setQuery] = useState<string>("");
 
   useEffect(() => {
     const allMovies = ExtractMoviesService.getAllMovies();
@@ -39,34 +41,43 @@ export function HomeScreen() {
 
   return (
     <ScrollView style={{ flex: 1, padding: 16 }}>
-      <Text
+      <View
         style={{
-          fontSize: 20,
-          fontWeight: "bold",
-          textAlign: "center",
-          marginVertical: 16,
-        }}
-      >
-        Liste Films
-      </Text>
-
-      <TouchableOpacity
-        style={{
-          backgroundColor: "green",
-          borderRadius: 10,
+          flexDirection: "row",
           alignItems: "center",
-          padding: 10,
-          marginBottom: 10,
-          marginHorizontal: 100,
-        }}
-        onPress={() => {
-          navigation.navigate("Favorites");
+          justifyContent: "space-between",
+          marginVertical: 12,
         }}
       >
-        <Text style={{ color: "white" }}>
-          Voir les favoris : {favorites.length}{" "}
+        <Text style={{ fontSize: 20, fontWeight: "bold" }}>Liste Films</Text>
+        <Button
+          mode="contained"
+          onPress={() => navigation.navigate("Favorites")}
+          labelStyle={{ fontSize: 14 }}
+          icon="heart"
+          compact={true}
+        >
+          Favoris ({favorites.length})
+        </Button>
+      </View>
+
+      <Search
+        onSearch={(q) => {
+          setQuery(q);
+          if (q.trim() === "") {
+            setMovies(ExtractMoviesService.getAllMovies());
+          } else {
+            const filteredMovies = ExtractMoviesService.searchMovies(q);
+            setMovies(filteredMovies);
+          }
+        }}
+      />
+
+      {query.trim() !== "" && (
+        <Text style={{ textAlign: "center", marginVertical: 8 }}>
+          Films trouvés: {movies.length}
         </Text>
-      </TouchableOpacity>
+      )}
 
       {renderMovies(movies)}
     </ScrollView>
