@@ -1,7 +1,15 @@
 import * as React from "react";
-import { Avatar, Button, Card, Text } from "react-native-paper";
+import {
+  Avatar,
+  AvatarIconProps,
+  Button,
+  Card,
+  Text,
+} from "react-native-paper";
 
-const LeftContent = (props: any) => <Avatar.Icon {...props} icon="folder" />;
+const LeftContent = (props: AvatarIconProps) => (
+  <Avatar.Icon {...props} icon="folder" />
+);
 
 interface MovieProps {
   id: string;
@@ -14,13 +22,14 @@ interface MovieProps {
 
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { Movie } from "../../service/ExtractMoviesService";
 
 type RootStackParamList = {
   Home: undefined;
-  MovieDetail: { movie: MovieProps };
+  MovieDetail: { movie: Movie };
 };
 
-function MovieDisplay({ movie }: { movie: MovieProps }) {
+function MovieDisplay({ movie }: { movie: Movie }) {
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   return (

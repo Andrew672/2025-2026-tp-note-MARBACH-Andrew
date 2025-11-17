@@ -2,7 +2,9 @@ import { StyleSheet, TouchableOpacity, View } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
 import { Text } from "react-native-paper";
 import { SafeAreaView } from "react-native-safe-area-context";
-import ExtractMoviesService from "../../service/ExtractMoviesService";
+import ExtractMoviesService, {
+  Movie,
+} from "../../service/ExtractMoviesService";
 import { useEffect, useState } from "react";
 import MovieDisplay from "../MovieDetail/MovieDisplay";
 import { useSelector } from "react-redux";
@@ -10,12 +12,11 @@ import { RootState } from "../../store";
 
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useNavigation } from "@react-navigation/native";
+import { MovieProps } from "../../store/types";
 
-// Define your stack param list to include 'Favorites'
 type RootStackParamList = {
   Home: undefined;
   Favorites: undefined;
-  // add other routes here if needed
 };
 
 export function HomeScreen() {
@@ -28,7 +29,7 @@ export function HomeScreen() {
 
   const allMovies = ExtractMoviesService.getAllMovies();
 
-  const [movies, setMovies] = useState<any[]>([]);
+  const [movies, setMovies] = useState<Movie[]>([]);
 
   useEffect(() => {
     const allMovies = ExtractMoviesService.getAllMovies();
@@ -36,7 +37,7 @@ export function HomeScreen() {
     setMovies(allMovies);
   }, []);
 
-  const renderMovies = (movies: any[]) => {
+  const renderMovies = (movies: Movie[]) => {
     return movies.map((movie) => <MovieDisplay key={movie.id} movie={movie} />);
   };
 

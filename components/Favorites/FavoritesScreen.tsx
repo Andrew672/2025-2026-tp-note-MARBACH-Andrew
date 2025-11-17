@@ -2,18 +2,21 @@ import { StyleSheet, View } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
 import { Text } from "react-native-paper";
 import { SafeAreaView } from "react-native-safe-area-context";
-import ExtractMoviesService from "../../service/ExtractMoviesService";
+import ExtractMoviesService, {
+  Movie,
+} from "../../service/ExtractMoviesService";
 import { useEffect, useState } from "react";
 import MovieDisplay from "../MovieDetail/MovieDisplay";
 import { useSelector } from "react-redux";
 import { RootState } from "../../store";
+import { MovieProps } from "../../store/types";
 
 export function FavoritesScreen() {
   const favorites = useSelector(
     (state: RootState) => state.favorites.favorites,
   );
 
-  const renderMovies = (movies: any[]) => {
+  const renderMovies = (movies: Movie[]) => {
     return movies.map((movie) => <MovieDisplay key={movie.id} movie={movie} />);
   };
 
