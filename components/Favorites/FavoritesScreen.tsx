@@ -1,15 +1,9 @@
-import { StyleSheet, View } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
 import { Text } from "react-native-paper";
-import { SafeAreaView } from "react-native-safe-area-context";
-import ExtractMoviesService, {
-  Movie,
-} from "../../service/ExtractMoviesService";
-import { useEffect, useState } from "react";
+import { Movie } from "../../service/ExtractMoviesService";
 import MovieDisplay from "../MovieDetail/MovieDisplay";
 import { useSelector } from "react-redux";
 import { RootState } from "../../store";
-import { MovieProps } from "../../store/types";
 
 export function FavoritesScreen() {
   const favorites = useSelector(
@@ -40,25 +34,3 @@ export function FavoritesScreen() {
     </ScrollView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    marginHorizontal: 16,
-  },
-  rowOne: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  rowTwo: {
-    flex: 1,
-  },
-  rowThree: {
-    flex: 2,
-    width: "100%",
-    alignItems: "center",
-    marginHorizontal: 0,
-    justifyContent: "center",
-  },
-});

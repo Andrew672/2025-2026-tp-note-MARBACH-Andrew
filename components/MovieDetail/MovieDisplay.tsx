@@ -1,24 +1,5 @@
 import * as React from "react";
-import {
-  Avatar,
-  AvatarIconProps,
-  Button,
-  Card,
-  Text,
-} from "react-native-paper";
-
-const LeftContent = (props: AvatarIconProps) => (
-  <Avatar.Icon {...props} icon="folder" />
-);
-
-interface MovieProps {
-  id: string;
-  title: string;
-  vote_average: number;
-  overview: string;
-  release_date: string;
-  poster_path: string;
-}
+import { Button, Card, Text } from "react-native-paper";
 
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";

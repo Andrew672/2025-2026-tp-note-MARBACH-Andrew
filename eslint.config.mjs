@@ -5,6 +5,8 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactNative from 'eslint-plugin-react-native';
 import prettierConfig from 'eslint-config-prettier';
 import prettierPlugin from 'eslint-plugin-prettier';
+import unusedImports from 'eslint-plugin-unused-imports';
+
 
 export default [
   {
@@ -25,12 +27,24 @@ export default [
       'react-hooks': reactHooks,
       'react-native': reactNative,
       prettier: prettierPlugin,
+      'unused-imports': unusedImports,
     },
 
     rules: {
       'react/prop-types': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       "@typescript-eslint/no-explicit-any": "error",
+      'unused-imports/no-unused-imports': 'error',
+      'unused-imports/no-unused-vars': [
+        'warn',
+        {
+          vars: 'all',
+          varsIgnorePattern: '^_',
+          args: 'after-used',
+          argsIgnorePattern: '^_',
+        },
+      ],
+
       
 
       // Active la correction auto prettier via --fix

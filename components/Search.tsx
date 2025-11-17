@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, TextInput, TouchableOpacity, View } from "react-native";
+import { TextInput, TouchableOpacity, View } from "react-native";
 import { SafeAreaView, SafeAreaProvider } from "react-native-safe-area-context";
 import { Button } from "react-native";
 
@@ -30,7 +30,7 @@ const Search: React.FC<SearchProps> = ({ onSearch }) => {
               flex: 1,
               marginRight: 8,
             }}
-            placeholder="un placeholderaz"
+            placeholder="Rechercher un film"
             onChangeText={(newText) => onChangeText(newText)}
             defaultValue={text}
           />
@@ -53,13 +53,5 @@ const Search: React.FC<SearchProps> = ({ onSearch }) => {
     </SafeAreaProvider>
   );
 };
-
-const styles = StyleSheet.create({
-  input: {
-    height: 40,
-    borderWidth: 1,
-    padding: 10,
-  },
-});
 
 export default Search;

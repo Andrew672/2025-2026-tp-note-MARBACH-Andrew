@@ -1,9 +1,6 @@
 import "./global.css";
 
-import { StatusBar } from "expo-status-bar";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
-import React, { useEffect, useState } from "react";
-import Personne from "./components/personne";
+import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { MovieProps } from "./store/types";
 
@@ -15,14 +12,6 @@ import { HomeScreen } from "./components/HomeScreen/HomeScreen";
 import { NavigationContainer } from "@react-navigation/native";
 import { FavoritesScreen } from "./components/Favorites/FavoritesScreen";
 import MovieDetailScreen from "./components/MovieDetail/MovieDetailScreen";
-
-const data: Array<Personne> = [
-  { id: "1", nom: "Dupont", prenom: "Jean" },
-  { id: "2", nom: "Durand", prenom: "Paul" },
-  { id: "3", nom: "Martin", prenom: "Pierre" },
-  { id: "4", nom: "Bernard", prenom: "Jacques" },
-  { id: "5", nom: "Petit", prenom: "Michel" },
-];
 
 type RootStackParamList = {
   Home: undefined;

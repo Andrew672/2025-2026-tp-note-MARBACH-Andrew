@@ -1,18 +1,8 @@
 import * as React from "react";
-import { Avatar, Button, Card, Text } from "react-native-paper";
+import { Button, Card, Text } from "react-native-paper";
+import { Movie } from "../service/ExtractMoviesService";
 
-const LeftContent = (props) => <Avatar.Icon {...props} icon="folder" />;
-
-interface MovieProps {
-  id: string;
-  title: string;
-  vote_average: number;
-  overview: string;
-  release_date: string;
-  poster_path: string;
-}
-
-function MovieDisplay({ movie }: { movie: MovieProps }) {
+function MovieDisplay({ movie }: { movie: Movie }) {
   return (
     <Card
       style={{
