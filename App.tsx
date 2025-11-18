@@ -2,7 +2,6 @@ import "./global.css";
 
 import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { JobProps } from "./store/types";
 
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { Provider } from "react-redux";
@@ -48,7 +47,10 @@ export default function App() {
                 <Stack.Screen
                   name="Favorites"
                   component={FavoritesScreen}
-                  options={{ title: "Annonces favorites", headerBackTitle: "Retour" }}
+                  options={{
+                    title: "Annonces favorites",
+                    headerBackTitle: "Retour",
+                  }}
                 />
               </Stack.Navigator>
 

@@ -60,7 +60,7 @@ export function HomeScreen() {
   };
 
   return (
-    <View style={{ flex: 1, marginBottom: 60  }}>
+    <View style={{ flex: 1, marginBottom: 60 }}>
       <ScrollView
         ref={scrollRef}
         style={{ flex: 1, padding: 16 }}

@@ -8,16 +8,33 @@ import { useSelector } from "react-redux";
 import { RootState } from "../../store";
 
 export default function BottomNav() {
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const favorites = useSelector((state: RootState) => state.favorites.favorites);
+  const navigation =
+    useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const favorites = useSelector(
+    (state: RootState) => state.favorites.favorites,
+  );
 
   return (
     <View style={styles.navbar} pointerEvents="box-none">
-      <Button icon="briefcase" mode="text" onPress={() => navigation.dispatch(StackActions.popToTop())}>Annonces</Button>
+      <Button
+        icon="briefcase"
+        mode="text"
+        onPress={() => navigation.dispatch(StackActions.popToTop())}
+      >
+        Annonces
+      </Button>
 
       <View style={{ position: "relative" }}>
-        <Button icon="heart" mode="text" onPress={() => navigation.navigate("Favorites")}>Favoris</Button>
-        <Badge size={18} style={styles.badge}>{favorites.length}</Badge>
+        <Button
+          icon="heart"
+          mode="text"
+          onPress={() => navigation.navigate("Favorites")}
+        >
+          Favoris
+        </Button>
+        <Badge size={18} style={styles.badge}>
+          {favorites.length}
+        </Badge>
       </View>
     </View>
   );
