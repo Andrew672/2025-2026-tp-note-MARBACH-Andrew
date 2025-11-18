@@ -7,7 +7,7 @@ import { Annonce } from "../../models/types";
 
 type RootStackParamList = {
   Home: undefined;
-  MovieDetail: { job: Annonce };
+  JobDetail: { job: Annonce };
 };
 
 function JobDisplay({ job }: { job: Annonce }) {
@@ -35,7 +35,7 @@ function JobDisplay({ job }: { job: Annonce }) {
 
         <Button
           mode="contained"
-          onPress={() => navigation.navigate("MovieDetail", { job: job })}
+          onPress={() => navigation.navigate("JobDetail", { job: job })}
         >
           Voir les détails
         </Button>
