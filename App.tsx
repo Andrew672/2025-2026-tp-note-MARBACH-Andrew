@@ -13,12 +13,9 @@ import { HomeScreen } from "./components/HomeScreen/HomeScreen";
 import { NavigationContainer } from "@react-navigation/native";
 import { FavoritesScreen } from "./components/Favorites/FavoritesScreen";
 import JobDetailScreen from "./components/JobDetail/JobDetailScreen";
+import BottomNav from "./components/BottomNav/BottomNav";
 
-type RootStackParamList = {
-  Home: undefined;
-  JobDetail: { job: JobProps };
-  Favorites: undefined;
-};
+import { RootStackParamList } from "./navigation/types";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -36,23 +33,27 @@ export default function App() {
       <PaperProvider theme={theme}>
         <GestureHandlerRootView style={{ flex: 1 }}>
           <NavigationContainer>
-            <Stack.Navigator initialRouteName="Home">
-              <Stack.Screen
-                name="Home"
-                component={HomeScreen}
-                options={{ title: "Liste des Annonces" }}
-              />
-              <Stack.Screen
-                name="JobDetail"
-                component={JobDetailScreen}
-                options={{ title: "Annonce" }}
-              />
-              <Stack.Screen
-                name="Favorites"
-                component={FavoritesScreen}
-                options={{ title: "Annonces favorites" }}
-              />
-            </Stack.Navigator>
+            <>
+              <Stack.Navigator initialRouteName="Home">
+                <Stack.Screen
+                  name="Home"
+                  component={HomeScreen}
+                  options={{ title: "Liste des Annonces" }}
+                />
+                <Stack.Screen
+                  name="JobDetail"
+                  component={JobDetailScreen}
+                  options={{ title: "Annonce" }}
+                />
+                <Stack.Screen
+                  name="Favorites"
+                  component={FavoritesScreen}
+                  options={{ title: "Annonces favorites", headerBackTitle: "Retour" }}
+                />
+              </Stack.Navigator>
+
+              <BottomNav />
+            </>
           </NavigationContainer>
         </GestureHandlerRootView>
       </PaperProvider>

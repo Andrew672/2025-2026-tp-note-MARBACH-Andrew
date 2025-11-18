@@ -30,7 +30,7 @@ function JobDisplay({ job }: { job: Annonce }) {
           Entreprise : {job.entreprise} - {job.email}{" "}
         </Text>
         <Text style={{ marginBottom: 16 }}>
-          Date de publication : {job.date}
+          Date de publication : {new Date(job.date).toLocaleDateString("fr-FR")}
         </Text>
 
         <Button
