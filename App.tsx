@@ -2,7 +2,7 @@ import "./global.css";
 
 import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { MovieProps } from "./store/types";
+import { JobProps } from "./store/types";
 
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { Provider } from "react-redux";
@@ -12,11 +12,11 @@ import { Provider as PaperProvider, DefaultTheme } from "react-native-paper";
 import { HomeScreen } from "./components/HomeScreen/HomeScreen";
 import { NavigationContainer } from "@react-navigation/native";
 import { FavoritesScreen } from "./components/Favorites/FavoritesScreen";
-import MovieDetailScreen from "./components/MovieDetail/MovieDetailScreen";
+import JobDetailScreen from "./components/JobDetail/JobDetailScreen";
 
 type RootStackParamList = {
   Home: undefined;
-  MovieDetail: { movie: MovieProps };
+  JobDetail: { job: JobProps };
   Favorites: undefined;
 };
 
@@ -27,8 +27,7 @@ export default function App() {
     ...DefaultTheme,
     colors: {
       ...DefaultTheme.colors,
-      primary: "#0A84FF", // change this value to pick a different primary color
-      // accent is deprecated in v5 but kept for compatibility
+      primary: "#0A84FF",
       accent: "#FFD166",
     },
   };
@@ -41,17 +40,17 @@ export default function App() {
               <Stack.Screen
                 name="Home"
                 component={HomeScreen}
-                options={{ title: "Liste des films" }}
+                options={{ title: "Liste des Annonces" }}
               />
               <Stack.Screen
-                name="MovieDetail"
-                component={MovieDetailScreen}
-                options={{ title: "Détail du film" }}
+                name="JobDetail"
+                component={JobDetailScreen}
+                options={{ title: "Annonce" }}
               />
               <Stack.Screen
                 name="Favorites"
                 component={FavoritesScreen}
-                options={{ title: "Films favoris" }}
+                options={{ title: "Annonces favorites" }}
               />
             </Stack.Navigator>
           </NavigationContainer>

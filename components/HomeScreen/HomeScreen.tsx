@@ -1,17 +1,17 @@
 import { View } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
 import { Text, Button } from "react-native-paper";
-import ExtractMoviesService, {
-  Movie,
-} from "../../service/ExtractMoviesService";
+
 import { useEffect, useState } from "react";
-import MovieDisplay from "../MovieDetail/MovieDisplay";
 import { useSelector } from "react-redux";
 import { RootState } from "../../store";
 
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useNavigation } from "@react-navigation/native";
 import Search from "../Search";
+import { Annonce } from "../../models/types";
+import ExtractJobsService from "../../service/ExtractJobsService";
+import JobDisplay from "../JobDetail/JobDisplay";
 
 type RootStackParamList = {
   Home: undefined;
@@ -26,17 +26,16 @@ export function HomeScreen() {
     (state: RootState) => state.favorites.favorites,
   );
 
-  const [movies, setMovies] = useState<Movie[]>([]);
+  const [jobs, setJobs] = useState<Annonce[]>([]);
   const [query, setQuery] = useState<string>("");
 
   useEffect(() => {
-    const allMovies = ExtractMoviesService.getAllMovies();
-    console.log("size movies:", allMovies.length);
-    setMovies(allMovies);
+    const allJobs = ExtractJobsService.getAllJobs();
+    setJobs(allJobs);
   }, []);
 
-  const renderMovies = (movies: Movie[]) => {
-    return movies.map((movie) => <MovieDisplay key={movie.id} movie={movie} />);
+  const renderJobs = (jobs: Annonce[]) => {
+    return jobs.map((job) => <JobDisplay key={job.id} job={job} />);
   };
 
   return (
@@ -49,7 +48,7 @@ export function HomeScreen() {
           marginVertical: 12,
         }}
       >
-        <Text style={{ fontSize: 20, fontWeight: "bold" }}>Liste Films</Text>
+        <Text style={{ fontSize: 20, fontWeight: "bold" }}>Liste des Jobs</Text>
         <Button
           mode="contained"
           onPress={() => navigation.navigate("Favorites")}
@@ -65,21 +64,21 @@ export function HomeScreen() {
         onSearch={(q) => {
           setQuery(q);
           if (q.trim() === "") {
-            setMovies(ExtractMoviesService.getAllMovies());
+            setJobs(ExtractJobsService.getAllJobs());
           } else {
-            const filteredMovies = ExtractMoviesService.searchMovies(q);
-            setMovies(filteredMovies);
+            const filteredJobs = ExtractJobsService.searchJob(q);
+            setJobs(filteredJobs);
           }
         }}
       />
 
       {query.trim() !== "" && (
         <Text style={{ textAlign: "center", marginVertical: 8 }}>
-          Films trouvés: {movies.length}
+          Jobs trouvés: {jobs.length}
         </Text>
       )}
 
-      {renderMovies(movies)}
+      {renderJobs(jobs)}
     </ScrollView>
   );
 }

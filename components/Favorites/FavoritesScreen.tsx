@@ -1,17 +1,17 @@
 import { ScrollView } from "react-native-gesture-handler";
 import { Text } from "react-native-paper";
-import { Movie } from "../../service/ExtractMoviesService";
-import MovieDisplay from "../MovieDetail/MovieDisplay";
 import { useSelector } from "react-redux";
 import { RootState } from "../../store";
+import JobDisplay from "../JobDetail/JobDisplay";
+import { Annonce } from "../../models/types";
 
 export function FavoritesScreen() {
   const favorites = useSelector(
     (state: RootState) => state.favorites.favorites,
   );
 
-  const renderMovies = (movies: Movie[]) => {
-    return movies.map((movie) => <MovieDisplay key={movie.id} movie={movie} />);
+  const renderJobs = (jobs: Annonce[]) => {
+    return jobs.map((job) => <JobDisplay key={job.id} job={job} />);
   };
 
   return (
@@ -29,7 +29,7 @@ export function FavoritesScreen() {
       {favorites.length === 0 ? (
         <Text style={{ textAlign: "center" }}>Aucun film en favoris</Text>
       ) : (
-        renderMovies(favorites)
+        renderJobs(favorites)
       )}
     </ScrollView>
   );

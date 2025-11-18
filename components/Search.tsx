@@ -12,7 +12,7 @@ const Search: React.FC<SearchProps> = ({ onSearch }) => {
   return (
     <View style={{ padding: 8 }}>
       <Searchbar
-        placeholder="Rechercher un film"
+        placeholder="Rechercher une annonce"
         onChangeText={(newText) => {
           setText(newText);
           onSearch(newText);

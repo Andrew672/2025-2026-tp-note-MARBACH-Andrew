@@ -1,8 +1,15 @@
-export interface MovieProps {
+export interface JobProps {
   id: string;
-  title: string;
-  vote_average: number;
-  overview: string;
-  release_date: string;
-  poster_path: string;
+  email: string;
+  poste: string;
+  entreprise: string;
+  ville: string;
+  codePostal: string | null;
+  rue: string;
+  numeroRue: string;
+  entreprisePhoto: string;
+  description: string;
+  date: string;
+  telephone: string;
+  salaireAnnuel: number;
 }
